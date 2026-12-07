@@ -1,0 +1,331 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOGUE-CI</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+section{padding-top:55px !important;padding-bottom:55px !important;}
+body{font-family:'Inter',sans-serif;background:#fff;color:#5A2A2A}
+header{padding:16px 50px;border-bottom:1px solid #eee}
+.logo{font-weight:900;font-size:28px;color:#7D0A2E;letter-spacing:1px;font-family:'Playfair Display',serif}
+.hero{display:flex;justify-content:space-between;align-items:center;padding:35px 60px}
+.hero-text{width:55%}
+.hero-text .mini{color:#B88A3E;font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:10px}
+.hero-text h1{font-family:'Playfair Display',serif;font-size:52px;color:#7D0A2E;line-height:1.1}
+.hero-text p{font-size:18px;margin-top:14px;max-width:460px;line-height:1.6;font-weight:600;color:#3E2A2A}
+.hero-img{width:38%}
+.hero-img img{width:100%;height:500px;object-fit:contain;background:#F8F1E6;border-radius:18px}
+.philo{display:flex;gap:35px;padding:40px 60px;background:#FFFBF5}
+.philo-img{width:42%}
+.philo-img img{width:100%;height:460px;object-fit:cover;border-radius:16px;border:1px solid #E8D5B5}
+.philo-text{width:55%}
+.philo-text h2{font-family:'Playfair Display',serif;font-size:28px;color:#7D0A2E;margin-bottom:12px}
+.philo-text .desc{font-size:17px;line-height:1.6;margin-bottom:10px;font-weight:500;color:#3A2222}
+.philo-text li{list-style:none;font-size:16px;line-height:2.4;font-weight:700}
+.philo-phrase{font-weight:800;color:#7D0A2E;margin:16px 0;font-size:16px}
+.philo-stats{display:flex;gap:10px}
+.stat-box{width:115px;height:80px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid;text-align:center}
+.stat-box b{font-size:17px;color:#7D0A2E}
+.stat-box small{font-size:10px;font-weight:700}
+.box1{background:#FFF6E3;border-color:#F0D9A8}
+.box2{background:#FFECEC;border-color:#E8B5B5}
+.box3{background:#EFE8FF;border-color:#CFC3FF}
+.creations{padding:40px 60px;background:#FFFEFB}
+.crea-title{font-family:'Playfair Display',serif;font-size:22px;color:#7D0A2E;text-align:center}
+.crea-sub{font-size:12px;text-align:center;color:#8A6A6A;margin-bottom:20px}
+.grille{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{border:1px solid #E8D5B5;border-radius:14px;overflow:hidden;background:#fff}
+.card img{width:100%;height:170px;object-fit:cover;background:#F8F1E6}
+.card-info{padding:10px}
+.card-nom{font-size:12px;font-weight:700;color:#7D0A2E}
+.card-detail{font-size:10px;color:#6A4A4A;margin:2px 0}
+.card-prix{font-size:11px;font-weight:700;color:#111;margin-top:4px}
+.card-btn{background:#7D0A2E;color:#fff;border:none;width:100%;padding:7px;border-radius:8px;font-size:11px;margin-top:6px}
+.footer-bottom{background:#7D0A2E;color:#fff;text-align:center;padding:16px;font-size:11px}
+.grid-robes{
+  display:grid !important;
+  grid-template-columns:repeat(4,1fr) !important;
+  gap:20px !important;
+}
+.grid-robes .card{
+  display:block !important;
+  width:100% !important;
+}
+.grid-robes .card img{
+  width:100% !important;
+  height:380px !important;
+  object-fit:contain !important;
+  display:block !important;
+  background:#FFFEFB !important;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">VOGUE-CI</div>
+  <div style="display:flex;gap:10px;">
+<a href="#robes" style="background:#800020;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;">Commander</a>
+<a href="#" style="background:#F5C400;color:#000;border:1px solid #000;padding:8px 14px;border-radius:20px;text-decoration:none;">🛒 Panier (<span id="nb-panier">0</span>)</a>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-text">
+<div style="font-family:'Playfair Display',serif;font-size:85px;font-weight:900;color:rgba(125,10,46,0.07);line-height:0.9;margin-bottom:10px;letter-spacing:2px">VOGUE-CI</div>
+<div class="mini">NOUVELLE COLLECTION 2026</div>
+<h1>L'Élégance<br>à l'Ivoirienne</h1>
+<p>Une mode qui vous ressemble. Une armure de confiance et d'élégance.</p>
+</div>
+<div class="hero-img"><img src="{% static 'boutique/hero.jpg' %}" alt=""></div>
+</section>
+
+<!-- ICI SEULEMENT LE BOUTON DECOUVRIR, PAS DE AMBASSADRICE -->
+<div style="text-align:center;padding:0 0 30px 0;background:#fff">
+<a href="#robes" style="display:inline-block;border:1.5px solid #7D0A2E;color:#fff;padding:10px 24px;border-radius:25px;font-size:12px;font-weight:700;text-decoration:none;background:#7D0A2E;box-shadow:0 4px 10px rgba(125,10,46,0.3)">Découvrir nos vingt robes d'exemple ↓</a>
+</div>
+
+<section class="philo">
+<div class="philo-img"><img src="{% static 'boutique/about.jpg' %}" alt=""></div>
+<div class="philo-text">
+<h2>L'Habillement,<br>c'est le Respect de Soi</h2>
+<p class="desc">En Côte d’Ivoire, une femme élégante ne passe jamais inaperçue.</p>
+<p class="desc">Chez <b>VOGUE-CI</b>, nous ne vendons pas juste des robes. Nous créons des tenues qui vous suivent partout :</p>
+<ul>
+<li>👔 Au bureau pour imposer ton style de Boss Lady</li>
+<li>👜 En ville pour une sortie chic entre amies</li>
+<li>✨ En soirée pour briller sans trop en faire</li>
+<li>🎉 En fête, cérémonie, mariage pour être la plus élégante</li>
+</ul>
+<p class="philo-phrase">Une seule robe VOGUE-CI, et tu es prête pour TOUTES les occasions.</p>
+<div class="philo-stats">
+<div class="stat-box box1"><b>+500</b><small>Femmes habillées</small></div>
+<div class="stat-box box2"><b>100%</b><small>Tissus authentiques</small></div>
+<div class="stat-box box3"><b>24H</b><small>Livraison Abidjan</small></div>
+</div>
+</div>
+</section>
+
+<section id="robes" style="padding:40px 20px;background:#FFFEFB">
+  <h2 style="text-align:center;color:#7D0A2E;font-family:'Playfair Display',serif;font-size:32px;margin-bottom:25px">Nos Robes VOGUE-CI</h2>
+  
+  <div class="grid-robes" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+    
+    {% for robe in robes %}
+    <div class="card" style="border:1px solid #E8D5B5;border-radius:12px;overflow:hidden;background:white;box-shadow:0 2px 8px rgba(0,0,0,0.05)">
+      {% if robe.image %}
+        <img src="{{ robe.image.url }}" alt="{{ robe.nom }}" style="width:100%;height:380px;object-fit:cover;background:#FFFEFB">
+      {% else %}
+        <img src="https://via.placeholder.com/300x400/F8F1E6/7D0A2E?text=VOGUE-CI" alt="" style="width:100%;height:380px;object-fit:cover;background:#FFFEFB">
+      {% endif %}
+      <div style="padding:12px">
+        <div class="card-nom" style="font-weight:700;font-size:15px">{{ robe.nom }}</div>
+        <div class="card-detail" style="font-size:13px;color:#666">Couleur: {{ robe.couleur }}</div>
+        <div class="card-detail" style="font-size:13px;color:#666">Taille: {{ robe.tailles }}</div>
+        <div class="card-prix" style="font-weight:800;color:#7D0A2E;margin-top:8px">{{ robe.prix }} FCFA</div>
+        
+        <div class="choix-taille" style="display:block;margin-top:5px;">
+          <div style="font-size:12px;">Choisis une taille :</div>
+          <button onclick="ajouterTaille(this,'S','{{robe.nom}}')" style="padding:4px 8px;border-radius:10px;">S</button>
+          <button onclick="ajouterTaille(this,'M','{{robe.nom}}')" style="padding:4px 8px;border-radius:10px;">M</button>
+          <button onclick="ajouterTaille(this,'L','{{robe.nom}}')" style="padding:4px 8px;border-radius:10px;">L</button>
+          <button onclick="ajouterTaille(this,'XL','{{robe.nom}}')" style="padding:4px 8px;border-radius:10px;">XL</button>
+          <button onclick="ajouterTaille(this,'XXL','{{robe.nom}}')" style="padding:4px 8px;border-radius:10px;">XXL</button>
+        </div>
+        <button onclick="montrerTailles(this)" style="background:#800020;color:#fff;padding:8px 14px;border:none;border-radius:20px;">Ajouter au panier</button>
+      </div>
+    </div>
+    
+    {% empty %}
+      <p style="grid-column:1/-1;text-align:center;padding:30px">Aucune robe enregistrée pour le moment. Va dans /admin pour ajouter.</p>
+    {% endfor %}
+
+  </div>
+</section>
+<!-- AMBASSADRICE SEULEMENT EN BAS EN BAS -->
+<div style="text-align:center;padding:45px 20px;background:#FFFBF5;border-top:1px solid #F0E6D8">
+<h3 style="font-family:'Playfair Display',serif;font-size:20px;color:#7D0A2E">Vous êtes l'Ambassadrice du choix ?</h3>
+<p style="font-size:13px;color:#5A2A2A;margin:8px 0 18px 0">Vous avez l'embarras du choix ? Dites-nous tout !</p>
+<button onclick="ouvrirForm()" style="background:#7D0A2E;color:#fff;border:none;padding:12px 28px;border-radius:25px;font-size:13px;font-weight:700;cursor:pointer">Je choisis mon style ✨</button>
+</div>
+
+<div class="footer-bottom">VOGUE-CI - L'Élégance à l'Ivoirienne - Abidjan</div>
+
+<div id="popupChoix" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center">
+<div style="background:#fff;width:92%;max-width:440px;border-radius:18px;padding:25px;position:relative">
+<span onclick="fermerForm()" style="position:absolute;top:12px;right:18px;font-size:20px;cursor:pointer">✕</span>
+<h3 style="color:#7D0A2E;font-family:'Playfair Display',serif;font-size:18px;margin-bottom:12px">L'embarras du choix ?</h3>
+<label style="font-size:12px;font-weight:700">C'est pour quelle occasion ?</label>
+<select id="occasion" style="width:100%;padding:10px;border:1px solid #E8D5B5;border-radius:8px;margin:6px 0 12px 0;font-size:12px">
+<option value="">Choisissez...</option>
+<option>Soirée</option>
+<option>Dîner chic</option>
+<option>Fête / Cérémonie</option>
+<option>Mariage invité</option>
+<option>Bureau / Boss Lady</option>
+<option>Sortie entre amies</option>
+</select>
+<label style="font-size:12px;font-weight:700">Vous êtes ?</label>
+<select id="modele" style="width:100%;padding:10px;border:1px solid #E8D5B5;border-radius:8px;margin:6px 0 12px 0;font-size:12px">
+<option value="">Choisissez...</option>
+<option> J'ai mon modèle / photo</option>
+<option>Une femme - Je veux que VOGUE-CI me propose</option>
+<option>Je suis un homme, je ne sais pas quoi offrir comme cadeau</option>
+</select>
+<label style="font-size:12px;font-weight:700">Votre Nom + WhatsApp</label>
+<input id="contact" type="text" placeholder="Ex: Mrs/Mme KONE - 07 07..." style="width:100%;padding:10px;border:1px solid #E8D5B5;border-radius:8px;margin:6px 0 18px 0;font-size:12px">
+<button onclick="envoyerWhatsApp()" style="width:100%;background:#25D366;color:#fff;border:none;padding:12px;border-radius:10px;font-size:13px;font-weight:700">Envoyer sur WhatsApp</button>
+</div>
+</div>
+
+
+
+<style>
+#toast-ajout{position:fixed;top:105px;right:20px;background:#111;color:#fff;padding:12px 18px;border-radius:20px;z-index:9999;display:none;font-size:14px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#fleche-commander{position:fixed;top:60px;right:20px;background:#ff2e7a;color:#fff;padding:8px 12px;border-radius:12px;z-index:9999;display:none;font-size:14px;font-weight:bold}
+#modal-commande{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:10000;padding:15px}
+#modal-commande .box{background:#fff;width:100%;max-width:380px;border-radius:16px;padding:20px}
+#modal-commande input,#modal-commande select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+#modal-commande button{width:100%;padding:13px;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+</style>
+
+
+<div id="modal-commande">
+  <div class="box">
+    <h3 style="margin:0;text-align:center">Finaliser ma commande</h3>
+    <p style="text-align:center;font-size:13px;color:#666">Remplis tes coordonnées pour commander</p>
+    <input id="c-nom" placeholder="Ton nom *" />
+    <input id="c-numero" placeholder="Ton numéro *" />
+    <input id="c-commune" placeholder="Ta ville / commune *" />
+    <select id="c-premiere">
+      <option value="Oui, c'est ma 1ère fois">C'est ma 1ère fois</option>
+      <option value="Non, j'ai déjà commandé">J'ai déjà commandé, je suis habituée</option>
+    </select>
+    <button id="btn-envoyer-whatsapp" style="background:#25D366;color:#fff;margin-top:10px">Envoyer sur WhatsApp</button>
+    <button onclick="document.getElementById('modal-commande').style.display='none'" style="background:#eee;margin-top:8px">Annuler</button>
+  </div>
+</div>
+
+<style>
+/* REMETTRE DANS L'ORDRE : TAILLE D'ABORD, AJOUTER APRES */
+.taille-choisie{ background:#111 !important; color:#fff !important; border-color:#111 !important; }
+</style>
+
+<!-- FORMULAIRE COMMANDER -->
+<div id="form-commande" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:center;">
+  <div style="background:white; padding:20px; border-radius:15px; width:90%; max-width:400px;">
+    <h3 style="text-align:center;">Commander</h3>
+
+    <label>Ton nom :</label><br>
+    <input id="nom-client" type="text" placeholder="Ton nom" style="width:100%; padding:10px; margin:5px 0;"><br>
+
+    <label>Numéro joignable :</label><br>
+    <input id="numero-client" type="tel" placeholder="Ex: 07 00 00 00 00" style="width:100%; padding:10px; margin:5px 0;"><br>
+
+    <label>Ville / Lieu de livraison :</label><br>
+    <input id="ville-client" type="text" placeholder="Ex: Abidjan, Cocody" style="width:100%; padding:10px; margin:5px 0;"><br>
+
+    <label>C'est ta première fois chez VOGUE-CI ?</label><br>
+    <select id="premiere-fois" style="width:100%; padding:10px; margin:5px 0;">
+      <option value="Oui, c'est ma première fois">Oui, c'est ma première fois</option>
+      <option value="Non, j'ai déjà acheté chez VOGUE-CI">Non, j'ai déjà acheté</option>
+    </select><br><br>
+
+    <button onclick="validerCommande()" style="width:100%; padding:12px; background:#7a1f2b; color:white; border:none; border-radius:10px;">Valider ma commande</button>
+    <button onclick="fermerCommande()" style="width:100%; padding:10px; margin-top:8px; background:#ddd; border:none; border-radius:10px;">Fermer</button>
+  </div>
+</div>
+<div id="toast-panier" style="display:none;position:fixed;top:60px;right:20px;background:#fffeb3;color:#5C3317;padding:12px 16px;border-radius:12px;z-index:9999;font-size:14px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3);text-align:center">
+  ✅ Ajouté au panier !<br>👆 Clique sur Commander en haut ⬆️⬆️
+</div>
+
+<script>
+let panier = JSON.parse(localStorage.getItem('monPanier') || '[]');
+let choixParCarte = {};
+
+function majCompteur(){
+  document.getElementById('nb-panier').textContent = panier.length;
+}
+majCompteur();
+
+function ajouterTaille(bouton, taille, nomRobe){
+  let carte = bouton.closest('.card');
+  if(!carte) carte = bouton.parentElement;
+  choixParCarte[nomRobe] = taille;
+  let tous = carte.querySelectorAll('.choix-taille button');
+  tous.forEach(function(b){ b.style.background=''; b.style.color=''; });
+  bouton.style.background='#111'; bouton.style.color='#fff';
+  let msg = carte.querySelector('.msg-taille');
+  if(!msg){
+    msg = document.createElement('p');
+    msg.className='msg-taille';
+    msg.style.background='#FFEB3B'; msg.style.padding='5px'; msg.style.borderRadius='5px'; msg.style.fontSize='13px';
+    carte.appendChild(msg);
+  }
+  msg.textContent = 'Tu as choisi la taille '+taille+'. Clique sur Ajouter au panier';
+}
+
+function montrerTailles(bouton){
+  let carte = bouton.closest('.card');
+  let nomRobe = carte.querySelector('.card-nom').textContent.trim();
+  let taille = choixParCarte[nomRobe];
+  if(!taille){ alert('Choisis d’abord une taille : S, M, L, XL ou XXL'); return; }
+  panier.push({ nom: nomRobe, taille: taille });
+  localStorage.setItem('monPanier', JSON.stringify(panier));
+  majCompteur();
+    let toast = document.getElementById('toast-panier');
+  toast.style.display = 'block';
+  setTimeout(function(){ toast.style.display = 'none'; }, 4000);
+  choixParCarte[nomRobe] = '';
+}
+
+function ouvrirCommande(){ document.getElementById('form-commande').style.display='flex'; }
+function fermerCommande(){ document.getElementById('form-commande').style.display='none'; }
+
+document.querySelectorAll('button, a').forEach(function(b){
+  if(b.textContent.trim() === 'Commander'){
+    b.addEventListener('click', function(e){ e.preventDefault(); ouvrirCommande(); });
+  }
+});
+
+function validerCommande(){
+  var nom = document.getElementById('nom-client').value;
+  var numero = document.getElementById('numero-client').value;
+  var ville = document.getElementById('ville-client').value;
+  var premiere = document.getElementById('premiere-fois').value;
+  if(nom === '' || numero === '' || ville === ''){ alert('Miss, il faut remplir nom, numéro et ville'); return; }
+  if(panier.length === 0){ alert('Ton panier est vide, choisis une taille puis Ajouter au panier'); return; }
+  fetch('/creer-commande/', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ nom: nom, numero: numero, ville: ville, premiere_fois: premiere, articles: panier })
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(data){
+    if(data.ok){
+      alert('Merci '+nom+' ! Ta commande est enregistrée.');
+      panier = []; localStorage.setItem('monPanier', JSON.stringify(panier)); majCompteur();
+      fermerCommande();
+    } else { alert('Le serveur a répondu, mais pas ok. Regarde dans Admin.'); }
+  })
+  .catch(function(){ alert('Erreur : le serveur ne répond pas.'); });
+}
+
+function ouvrirForm(){document.getElementById('popupChoix').style.display='flex'}
+function fermerForm(){document.getElementById('popupChoix').style.display='none'}
+function envoyerWhatsApp(){
+  let occ = document.getElementById('occasion').value;
+  let mod = document.getElementById('modele').value;
+  let cont = document.getElementById('contact').value;
+  if(!occ || !mod || !cont){alert('Remplis tout stp 🙏');return}
+  let msg = `Bonjour VOGUE-CI ✨%0AOccasion: ${occ}%0AProfil: ${mod}%0AContact: ${cont}`;
+  window.open(`https://wa.me/2250717152327?text=${msg}`, '_blank');
+  fermerForm();
+}
+</script>
+</body>
+</html>
