@@ -62,6 +62,18 @@ header{padding:16px 50px;border-bottom:1px solid #eee}
   display:block !important;
   background:#FFFEFB !important;
 }
+/* Seulement l'image qu'on touche balance + devient jaune */
+img:hover {
+  transform: scale(1.03) rotate(-0.5deg);
+  border: 3px solid #FFD700 !important;
+  box-shadow: 0 8px 18px rgba(255, 215, 0, 0.5);
+  transition: all 0.3s ease;
+  border-radius: 10px;
+}
+
+img {
+  transition: all 0.3s ease;
+}
 </style>
 </head>
 <body>
@@ -111,7 +123,7 @@ header{padding:16px 50px;border-bottom:1px solid #eee}
 </section>
 
 <section id="robes" style="padding:40px 20px;background:#FFFEFB">
-  <h2 style="text-align:center;color:#7D0A2E;font-family:'Playfair Display',serif;font-size:32px;margin-bottom:25px">Nos Robes VOGUE-CI</h2>
+  <h2 style="text-align:center;color:#7D0A2E;font-family:'Playfair Display',serif;font-size:32px;margin-bottom:25px">Nos Exemples de Robes VOGUE-CI</h2>
   
   <div class="grid-robes" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
     
@@ -148,9 +160,9 @@ header{padding:16px 50px;border-bottom:1px solid #eee}
 </section>
 <!-- AMBASSADRICE SEULEMENT EN BAS EN BAS -->
 <div style="text-align:center;padding:45px 20px;background:#FFFBF5;border-top:1px solid #F0E6D8">
-<h3 style="font-family:'Playfair Display',serif;font-size:20px;color:#7D0A2E">Vous êtes l'Ambassadrice du choix ?</h3>
-<p style="font-size:13px;color:#5A2A2A;margin:8px 0 18px 0">Vous avez l'embarras du choix ? Dites-nous tout !</p>
-<button onclick="ouvrirForm()" style="background:#7D0A2E;color:#fff;border:none;padding:12px 28px;border-radius:25px;font-size:13px;font-weight:700;cursor:pointer">Je choisis mon style ✨</button>
+<h3 style="font-family:'Playfair Display',serif;font-size:20px;color:#7D0A2E">Vous avez des préocupations ?</h3>
+<p style="font-size:13px;color:#5A2A2A;margin:8px 0 18px 0">Vous avez des préocupations (autres choix ou l'embarras du choix) ? Dites-nous tout !</p>
+<button onclick="ouvrirForm()" style="background:#7D0A2E;color:#fff;border:none;padding:12px 28px;border-radius:25px;font-size:13px;font-weight:700;cursor:pointer">autres choix ✨</button>
 </div>
 
 <div class="footer-bottom">VOGUE-CI - L'Élégance à l'Ivoirienne - Abidjan</div>
@@ -158,7 +170,15 @@ header{padding:16px 50px;border-bottom:1px solid #eee}
 <div id="popupChoix" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center">
 <div style="background:#fff;width:92%;max-width:440px;border-radius:18px;padding:25px;position:relative">
 <span onclick="fermerForm()" style="position:absolute;top:12px;right:18px;font-size:20px;cursor:pointer">✕</span>
-<h3 style="color:#7D0A2E;font-family:'Playfair Display',serif;font-size:18px;margin-bottom:12px">L'embarras du choix ?</h3>
+<h3 style="color:#7D0A2E;font-family:'Playfair Display',serif;font-size:18px;margin-bottom:12px">L'embarras du choix ou autres choix ?</h3>
+<label style="font-size:12px;font-weight:700">Votre Préocupations ?</label>
+<select id="modele" style="width:100%;padding:10px;border:1px solid #E8D5B5;border-radius:8px;margin:6px 0 12px 0;font-size:12px">
+<option value="">Choisissez...</option>
+<option>J'ai mon modèle / photo</option>
+<option>J'ai l'embarras du choix. Je veux que VOGUE-CI me propose</option>
+<option></option>
+</select>
+<div id="bloc-occasion">
 <label style="font-size:12px;font-weight:700">C'est pour quelle occasion ?</label>
 <select id="occasion" style="width:100%;padding:10px;border:1px solid #E8D5B5;border-radius:8px;margin:6px 0 12px 0;font-size:12px">
 <option value="">Choisissez...</option>
@@ -167,22 +187,20 @@ header{padding:16px 50px;border-bottom:1px solid #eee}
 <option>Fête / Cérémonie</option>
 <option>Mariage invité</option>
 <option>Bureau / Boss Lady</option>
-<option>Sortie entre amies</option>
+<option>Etc...</option>
 </select>
-<label style="font-size:12px;font-weight:700">Vous êtes ?</label>
-<select id="modele" style="width:100%;padding:10px;border:1px solid #E8D5B5;border-radius:8px;margin:6px 0 12px 0;font-size:12px">
-<option value="">Choisissez...</option>
-<option> J'ai mon modèle / photo</option>
-<option>Une femme - Je veux que VOGUE-CI me propose</option>
-<option>Je suis un homme, je ne sais pas quoi offrir comme cadeau</option>
-</select>
-<label style="font-size:12px;font-weight:700">Votre Nom + WhatsApp</label>
-<input id="contact" type="text" placeholder="Ex: Mrs/Mme KONE - 07 07..." style="width:100%;padding:10px;border:1px solid #E8D5B5;border-radius:8px;margin:6px 0 18px 0;font-size:12px">
-<button onclick="envoyerWhatsApp()" style="width:100%;background:#25D366;color:#fff;border:none;padding:12px;border-radius:10px;font-size:13px;font-weight:700">Envoyer sur WhatsApp</button>
+</div>
+<label style="font-size:12px;font-weight:700">Nom</label>
+<input id="nom-preo" type="text" placeholder="Ex: Mme KONE" style="width:100%;padding:10px;border:1px solid #E8D5B5;border-radius:8px;margin:6px 0 12px 0;font-size:12px">
+
+<label style="font-size:12px;font-weight:700">Numéro WhatsApp</label>
+<input id="numero-preo" type="text" placeholder="Ex: 07 07 07 07 07" style="width:100%;padding:10px;border:1px solid #E8D5B5;border-radius:8px;margin:6px 0 12px 0;font-size:12px">
+
+<label style="font-size:12px;font-weight:700">Ville / Commune</label>
+<input id="ville-preo" type="text" placeholder="Ex: Cocody, Abobo, Bouaké..." style="width:100%;padding:10px;border:1px solid #E8D5B5;border-radius:8px;margin:6px 0 18px 0;font-size:12px">
+<button onclick="envoyerWhatsApp()" style="width:100%;background:#F2C230;color:#3B2F00;border:none;padding:13px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;text-align:center;display:block;margin:15px auto 0 auto;">Envoyer</button>
 </div>
 </div>
-
-
 
 <style>
 #toast-ajout{position:fixed;top:105px;right:20px;background:#111;color:#fff;padding:12px 18px;border-radius:20px;z-index:9999;display:none;font-size:14px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.3)}
@@ -205,7 +223,7 @@ header{padding:16px 50px;border-bottom:1px solid #eee}
       <option value="Oui, c'est ma 1ère fois">C'est ma 1ère fois</option>
       <option value="Non, j'ai déjà commandé">J'ai déjà commandé, je suis habituée</option>
     </select>
-    <button id="btn-envoyer-whatsapp" style="background:#25D366;color:#fff;margin-top:10px">Envoyer sur WhatsApp</button>
+    <button id="btn-envoyer" style="background:#25D366;color:#fff;margin-top:10px"> Envoyer </button>
     <button onclick="document.getElementById('modal-commande').style.display='none'" style="background:#eee;margin-top:8px">Annuler</button>
   </div>
 </div>
@@ -220,23 +238,69 @@ header{padding:16px 50px;border-bottom:1px solid #eee}
   <div style="background:white; padding:20px; border-radius:15px; width:90%; max-width:400px;">
     <h3 style="text-align:center;">Commander</h3>
 
-    <label>Ton nom :</label><br>
+    <label>Nom&Prenom</label><br>
     <input id="nom-client" type="text" placeholder="Ton nom" style="width:100%; padding:10px; margin:5px 0;"><br>
 
     <label>Numéro joignable :</label><br>
     <input id="numero-client" type="tel" placeholder="Ex: 07 00 00 00 00" style="width:100%; padding:10px; margin:5px 0;"><br>
 
-    <label>Ville / Lieu de livraison :</label><br>
-    <input id="ville-client" type="text" placeholder="Ex: Abidjan, Cocody" style="width:100%; padding:10px; margin:5px 0;"><br>
+    <label>VILLE </label><br>
+<select id="zone-client" style="width:100%; padding:10px; margin:5px 0;">
+  <option value="Abidjan">Abidjan</option>
+  <option value="Hors Abidjan">Hors Abidjan</option>
+</select><br>
 
-    <label>C'est ta première fois chez VOGUE-CI ?</label><br>
+<div id="bloc-commune">
+  <label> Commune </label><br>
+  <select id="commune-client" style="width:100%; padding:10px; margin:5px 0;">
+    <option value="Abobo">Abobo</option>
+    <option value="Adjamé">Adjamé</option>
+    <option value="Attécoubé">Attécoubé</option>
+    <option value="Cocody">Cocody</option>
+    <option value="Koumassi">Koumassi</option>
+    <option value="Marcory">Marcory</option>
+    <option value="Plateau">Plateau</option>
+    <option value="Port-Bouët">Port-Bouët</option>
+    <option value="Treichville">Treichville</option>
+    <option value="Yopougon">Yopougon</option>
+    <option value="Autre">Autre</option>
+  </select><br>
+</div>
+
+<div id="bloc-ville-hors" style="display:none;">
+  <label>Quelle ville ?</label><br>
+  <input id="ville-hors-client" type="text" placeholder="Ex: Bouaké, Yamoussoukro" style="width:100%; padding:10px; margin:5px 0;"><br>
+</div>
+
+<div id="message-hors-abidjan" style="display:none; color:red;">
+  Pour Hors Abidjan, Vous devez payer avant que le colis soit expédié. (Robe + 3.000F d'expédition)
+</div>
+
+<label>Mode de Paiement</label><br>
+<select id="paiement-client" style="width:100%; padding:10px; margin:5px 0;">
+  <option value="Wave">Wave</option>
+  <option value="Orange Money">Orange Money</option>
+  <option id="option-livraison" value="Paiement à la livraison">Paiement à la livraison</option>
+</select><br>
+
+<div id="info-depot" style="display:none; background:#fff3cd; padding:10px; margin:10px 0;">
+  Faites le dépôt sur ce numéro : <b>07 17 15 23 27</b> pour valider votre commande.
+  <br><br>
+  <label><input type="checkbox" id="check-depot"> J'ai fait le dépôt</label>
+</div>
+
+<div id="info-livraison" style="display:none; background:#d4edda; padding:10px; margin:10px 0;">
+  OK, vous payez à la livraison.
+</div>
+
+    <label>Votre première fois chez VOGUE-CI ?</label><br>
     <select id="premiere-fois" style="width:100%; padding:10px; margin:5px 0;">
       <option value="Oui, c'est ma première fois">Oui, c'est ma première fois</option>
       <option value="Non, j'ai déjà acheté chez VOGUE-CI">Non, j'ai déjà acheté</option>
     </select><br><br>
 
     <button onclick="validerCommande()" style="width:100%; padding:12px; background:#7a1f2b; color:white; border:none; border-radius:10px;">Valider ma commande</button>
-    <button onclick="fermerCommande()" style="width:100%; padding:10px; margin-top:8px; background:#ddd; border:none; border-radius:10px;">Fermer</button>
+    <button id="btn-valider" onclick="fermerCommande()" style="width:100%; padding:10px; margin-top:8px; background:#ddd; border:none; border-radius:10px;">Fermer</button>
   </div>
 </div>
 <div id="toast-panier" style="display:none;position:fixed;top:60px;right:20px;background:#fffeb3;color:#5C3317;padding:12px 16px;border-radius:12px;z-index:9999;font-size:14px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3);text-align:center">
@@ -274,7 +338,13 @@ function montrerTailles(bouton){
   let nomRobe = carte.querySelector('.card-nom').textContent.trim();
   let taille = choixParCarte[nomRobe];
   if(!taille){ alert('Choisis d’abord une taille : S, M, L, XL ou XXL'); return; }
-  panier.push({ nom: nomRobe, taille: taille });
+  let detailText = carte.querySelector('.card-detail').textContent;
+let couleurRobe = 'Non précisée';
+if (detailText.includes('Couleur:')) {
+  couleurRobe = detailText.split('Couleur:')[1].split('Taille:')[0].trim();
+}
+let prixRobe = carte.querySelector('.card-prix').textContent.trim();
+  panier.push({ nom: nomRobe, taille: taille, couleur: couleurRobe, prix: prixRobe });
   localStorage.setItem('monPanier', JSON.stringify(panier));
   majCompteur();
     let toast = document.getElementById('toast-panier');
@@ -295,37 +365,148 @@ document.querySelectorAll('button, a').forEach(function(b){
 function validerCommande(){
   var nom = document.getElementById('nom-client').value;
   var numero = document.getElementById('numero-client').value;
-  var ville = document.getElementById('ville-client').value;
+  var zoneVal = document.getElementById('zone-client').value;
+  var ville = zoneVal;
+  if (zoneVal == 'Abidjan') {
+  ville = zoneVal + ' / ' + document.getElementById('commune-client').value;
+} else {
+  ville = zoneVal + ' / ' + document.getElementById('ville-hors-client').value;
+}
+  var zone = document.getElementById('zone-client').value;
+  var paiement = document.getElementById('paiement-client').value;
   var premiere = document.getElementById('premiere-fois').value;
   if(nom === '' || numero === '' || ville === ''){ alert('Miss, il faut remplir nom, numéro et ville'); return; }
   if(panier.length === 0){ alert('Ton panier est vide, choisis une taille puis Ajouter au panier'); return; }
   fetch('/creer-commande/', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ nom: nom, numero: numero, ville: ville, premiere_fois: premiere, articles: panier })
+    body: JSON.stringify({ nom: nom, numero: numero, ville: ville, premiere_fois: premiere, zone: zone, a_fait_depot: document.getElementById('check-depot').checked ? 'Oui, j\'ai fait le dépôt' : 'Non', mode_paiement: paiement, articles: panier , robe: panier.map(function(p){ return p.nom; }).join(', '), taille: panier.map(function(p){ return p.taille; }).join(', '), couleur: panier.map(function(p){ return p.couleur; }).join(', '), prix: panier.map(function(p){ return p.prix; }).join(', ') })
   })
   .then(function(r){ return r.json(); })
   .then(function(data){
-    if(data.ok){
-      alert('Merci '+nom+' ! Ta commande est enregistrée.');
-      panier = []; localStorage.setItem('monPanier', JSON.stringify(panier)); majCompteur();
-      fermerCommande();
-    } else { alert('Le serveur a répondu, mais pas ok. Regarde dans Admin.'); }
-  })
+    if (data.ok) {
+        
+        if (premiere.includes('Oui')) {
+           alert("🎉 Monsieur " + nom + ", votre commande a été validée ! ✅\n\n🥳 Félicitations pour votre première fois chez VOGUE-CI ! 👗✨\nOn espère que vous allez revenir encore chez nous. Merci beaucoup ! 💖🙏");
+        } else {
+            alert("✅ Monsieur " + nom + ", votre commande a été validée ! 🎉\n\n❤️ Merci pour votre fidélité chez VOGUE-CI ! 👗✨\nOn vous encourage à revenir encore chez nous. Merci beaucoup ! 💖🙏");
+        }
+        fermerCommande();
+                       // On vide le panier après la commande
+        panier = [];
+        localStorage.removeItem('monPanier');
+        localStorage.setItem('monPanier', '[]');
+        majCompteur();
+    } else {
+        alert("Désolée, il y a un petit problème, essayez encore.");
+    }
+})
   .catch(function(){ alert('Erreur : le serveur ne répond pas.'); });
 }
 
 function ouvrirForm(){document.getElementById('popupChoix').style.display='flex'}
 function fermerForm(){document.getElementById('popupChoix').style.display='none'}
+// Quand on change de choix, on cache ou on montre l'occasion
+document.getElementById('modele').addEventListener('change', function() {
+  var bloc = document.getElementById('bloc-occasion');
+  if (this.value === "J'ai mon modèle / photo") {
+    bloc.style.display = 'none';
+    document.getElementById('occasion').value = '';
+  } else {
+    bloc.style.display = 'block';
+  }
+});
 function envoyerWhatsApp(){
-  let occ = document.getElementById('occasion').value;
-  let mod = document.getElementById('modele').value;
-  let cont = document.getElementById('contact').value;
-  if(!occ || !mod || !cont){alert('Remplis tout stp 🙏');return}
-  let msg = `Bonjour VOGUE-CI ✨%0AOccasion: ${occ}%0AProfil: ${mod}%0AContact: ${cont}`;
-  window.open(`https://wa.me/2250717152327?text=${msg}`, '_blank');
-  fermerForm();
+let occ = document.getElementById('occasion').value;
+let mod = document.getElementById('modele').value;
+let nomP = document.getElementById('nom-preo').value;
+let numP = document.getElementById('numero-preo').value;
+let villeP = document.getElementById('ville-preo').value;
+if(!mod || !nomP || !numP || !villeP){alert('Remplis Nom, Numéro et Ville stp 🙏');return}
+if(mod === "J'ai l'embarras du choix. Je veux que VOGUE-CI me propose" && !occ){
+alert('Choisis une occasion stp, pour qu\'on te propose la bonne robe 🙏');return
 }
+
+fetch('/creer-preoccupation/', {
+method: 'POST',
+headers: {'Content-Type': 'application/json'},
+body: JSON.stringify({ modele: mod, occasion: occ, nom: nomP, numero: numP, ville: villeP })
+});
+  let msg = `Bonjour VOGUE-CI ✨%0AProfil: ${mod}%0AOccasion: ${occ ? occ : 'J’ai déjà mon modèle / photo'}%0ANom: ${nomP}%0ANuméro: ${numP}%0AVille: ${villeP}`;
+ 
+alert('C’est envoyé, Miss ! Merci ❤️ On te répond très vite !');
+}
+document.getElementById('zone-client').addEventListener('change', function() {
+  var zone = this.value;
+  var optionLivraison = document.getElementById('option-livraison');
+  var message = document.getElementById('message-hors-abidjan');
+
+  if (zone == 'Hors Abidjan') {
+    optionLivraison.style.display = 'none';
+    message.style.display = 'block';
+  } else {
+    optionLivraison.style.display = 'block';
+    message.style.display = 'none';
+  }
+  var blocCommune = document.getElementById('bloc-commune');
+  var blocVilleHors = document.getElementById('bloc-ville-hors');
+
+  if (zone == 'Hors Abidjan') {
+    blocCommune.style.display = 'none';
+    blocVilleHors.style.display = 'block';
+  } else {
+    blocCommune.style.display = 'block';
+    blocVilleHors.style.display = 'none';
+  }
+});
+function mettreAJourBouton() {
+  var paiement = document.getElementById('paiement-client').value;
+  var check = document.getElementById('check-depot');
+  var bouton = document.getElementById('btn-valider');
+  var infoDepot = document.getElementById('info-depot');
+  var infoLivraison = document.getElementById('info-livraison');
+
+  if (paiement == 'Paiement à la livraison') {
+    infoDepot.style.display = 'none';
+    infoLivraison.style.display = 'block';
+    bouton.disabled = false;
+    bouton.style.opacity = '1';
+  } else {
+    infoDepot.style.display = 'block';
+    infoLivraison.style.display = 'none';
+    if (check.checked) {
+      bouton.disabled = false;
+      bouton.style.opacity = '1';
+    } else {
+      bouton.disabled = true;
+      bouton.style.opacity = '0.5';
+    }
+  }
+}
+
+document.getElementById('paiement-client').addEventListener('change', mettreAJourBouton);
+document.getElementById('check-depot').addEventListener('change', mettreAJourBouton);
+mettreAJourBouton();
+
+// Taille : quand on clique, ça devient jaune et ça reste jaune
+document.querySelectorAll('button').forEach(function(btn) {
+  var texte = btn.textContent.trim();
+  if (texte == 'S' || texte == 'M' || texte == 'L' || texte == 'XL' || texte == 'XXL') {
+    btn.addEventListener('click', function() {
+      var parent = btn.parentElement;
+      parent.querySelectorAll('button').forEach(function(b){
+        b.style.background = 'white';
+        b.style.color = 'black';
+      });
+      btn.style.background = '#FFD700';
+      btn.style.color = 'black';
+      btn.style.border = '2px solid #FFD700';
+      btn.style.transform = 'scale(1.15)';
+      setTimeout(function(){ btn.style.transform = 'scale(1)'; }, 300);
+    });
+  }
+});
+
 </script>
 </body>
 </html>
